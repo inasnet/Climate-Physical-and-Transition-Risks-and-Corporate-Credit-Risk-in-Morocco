@@ -1,0 +1,6 @@
+Test,Stat,p-value,Conclusion
+Breusch-Pagan (hétéroscéd.),19.8659,0.0059,Hétéroscédasticité → cluster-SE ✓
+Durbin-Watson (autocorr.),2.1755,—,Pas d'autocorrélation ✓
+ρ AR(1) moyen,-0.2812,—,Faible
+Pesaran CD (dép. cross-sect.),-1.2131,0.2251,Pas de dép. CS ✓
+Jarque-Bera (normalité),15.4174,0.0004,Non-normal (sans effet asymptotique ✓)

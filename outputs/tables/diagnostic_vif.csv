@@ -1,0 +1,8 @@
+Variable,VIF,Verdict
+spei12_mean,2.3072259425743535,✓ OK
+carbon_burden_mid,2.597806008467283,✓ OK
+spei_x_carbon,4.149408374547227,✓ OK
+log_assets,2.217551558243713,✓ OK
+leverage,2.2391663857666724,✓ OK
+liquidity,1.0369308727681097,✓ OK
+roa,1.019106226026768,✓ OK

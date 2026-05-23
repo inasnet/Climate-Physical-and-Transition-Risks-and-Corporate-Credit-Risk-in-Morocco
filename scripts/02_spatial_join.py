@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 1 - ETAPE 3 : Jointure spatiale avec les regions marocaines
 ====================================================================
 Ce script joint les points SPEI aux regions marocaines.

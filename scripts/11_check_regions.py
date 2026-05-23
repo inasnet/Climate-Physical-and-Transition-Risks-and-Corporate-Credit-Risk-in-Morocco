@@ -1,7 +1,7 @@
-"""
-PHASE 4 - ETAPE 4.1 : Vérification des régions avant fusion
+﻿"""
+PHASE 4 - ETAPE 4.1 : Vérification des regions avant fusion
 =============================================================
-Vérifie que les noms de régions sont identiques entre :
+Vérifie que les noms de regions sont identiques entre :
   - financial_panel_morocco.csv
   - climate_morocco_spei_2000_2024.csv
   - carbon_tax_panel.csv
@@ -16,7 +16,7 @@ OUT  = os.path.join(BASE, 'data', 'processed')
 RAW  = os.path.join(BASE, 'data', 'raw')
 
 print("=" * 60)
-print("  PHASE 4 — ETAPE 4.1 : Vérification des régions")
+print("  PHASE 4 — ETAPE 4.1 : Vérification des regions")
 print("=" * 60)
 
 # ── Chargement ───────────────────────────────────────────────────
@@ -38,7 +38,7 @@ financial_path = first_existing([
 climate_path = first_existing([
     os.path.join(OUT, 'climate_morocco_spei_2000_2024.csv'),
     os.path.join(OUT, 'climate_morocco_2000_2024.csv'),
-], 'climatique')
+], 'climate')
 carbon_path = first_existing([
     os.path.join(OUT, 'carbon_tax_panel.csv'),
 ], 'carbone')
@@ -48,18 +48,18 @@ climate = pd.read_csv(climate_path)
 carbon  = pd.read_csv(carbon_path)
 
 print(f"\n  Panel financier : {len(fin)} obs, {fin['firm_id'].nunique()} entreprises")
-print(f"  Base climatique : {len(climate)} obs")
+print(f"  Base climate : {len(climate)} obs")
 print(f"  Taxe carbone    : {len(carbon)} obs")
 
-# ── Régions dans chaque fichier ───────────────────────────────────
+# ── Regions dans chaque fichier ───────────────────────────────────
 regions_fin     = sorted(fin['region'].unique())
 regions_climate = sorted(climate['region'].unique())
 
-print(f"\n  Régions dans le panel financier ({len(regions_fin)}) :")
+print(f"\n  Regions dans le panel financier ({len(regions_fin)}) :")
 for r in regions_fin:
     print(f"    - {r}")
 
-print(f"\n  Régions dans la base climatique ({len(regions_climate)}) :")
+print(f"\n  Regions dans la base climate ({len(regions_climate)}) :")
 for r in regions_climate:
     print(f"    - {r}")
 
@@ -68,19 +68,19 @@ manquantes_fin     = set(regions_fin) - set(regions_climate)
 manquantes_climate = set(regions_climate) - set(regions_fin)
 
 if not manquantes_fin and not manquantes_climate:
-    print(f"\n  OK Toutes les régions matchent parfaitement !")
+    print(f"\n  OK Toutes les regions matchent parfaitement !")
 else:
     if manquantes_fin:
-        print(f"\n  ATTENTION : Régions dans financier MAIS PAS dans climatique :")
+        print(f"\n  ATTENTION : Regions dans financier MAIS PAS dans climate :")
         for r in sorted(manquantes_fin):
             print(f"    - '{r}'")
     if manquantes_climate:
-        print(f"\n  ATTENTION : Régions dans climatique MAIS PAS dans financier :")
+        print(f"\n  ATTENTION : Regions dans climate MAIS PAS dans financier :")
         for r in sorted(manquantes_climate):
             print(f"    - '{r}'")
 
 # ── Dictionnaire de correspondance (à adapter si besoin) ─────────
-# Si des régions ne matchent pas, modifiez ce dictionnaire
+# Si des regions ne matchent pas, modifiez ce dictionnaire
 region_mapping = {
     'Rabat-Sale-Kenitra'         : 'Rabat-Sale-Kenitra',
     'Casablanca-Settat'          : 'Casablanca-Settat',
@@ -98,10 +98,10 @@ region_mapping = {
 
 fin['region'] = fin['region'].map(region_mapping).fillna(fin['region'])
 
-# ── Vérification des années ───────────────────────────────────────
-print(f"\n  Années dans le panel financier : {fin['year'].min()} – {fin['year'].max()}")
-print(f"  Années dans la base climatique : {climate['year'].min()} – {climate['year'].max()}")
-print(f"  Années dans la taxe carbone    : {carbon['year'].min()} – {carbon['year'].max()}")
+# ── Vérification des years ───────────────────────────────────────
+print(f"\n  Years dans le panel financier : {fin['year'].min()} – {fin['year'].max()}")
+print(f"  Years dans la base climate : {climate['year'].min()} – {climate['year'].max()}")
+print(f"  Years dans la taxe carbone    : {carbon['year'].min()} – {carbon['year'].max()}")
 
 # ── Résumé ────────────────────────────────────────────────────────
 print(f"\n  OK ETAPE 4.1 terminée")

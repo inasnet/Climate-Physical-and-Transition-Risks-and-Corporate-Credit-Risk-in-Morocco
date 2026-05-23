@@ -1,10 +1,10 @@
-"""
+﻿"""
 PHASE 3 - ETAPE 3 : Visualisations de la simulation taxe carbone
 ====================================================================
 Produit 4 figures :
-9.  Charge carbone par secteur (3 scénarios)
-10. Impact sur le Z-score par scénario
-11. Stress-test : entreprises basculant en détresse selon le scénario
+9.  Carbon burden by sector (3 scenarios)
+10. Impact sur le Z-score par scenario
+11. Stress-test : entreprises basculant en distress selon le scenario
 12. Exposition sectorielle cumulée (bulle chart)
 ====================================================================
 """
@@ -35,15 +35,15 @@ print("=" * 62)
 print(f"\n  Panel chargé : {len(df)} observations, {df['firm_id'].nunique()} entreprises")
 
 SCENARIOS = [
-    ('low',  '25 $/tCO₂\n(NDC Maroc)',    '#FEE08B', '#B8860B'),
-    ('mid',  '50 $/tCO₂\n(IEA ordonnée)', '#FC8D59', '#D73027'),
-    ('high', '75 $/tCO₂\n(IEA 2°C)',      '#D73027', '#8B0000'),
+    ('low',  '25 $/tCO2\n(NDC Maroc)',    '#FEE08B', '#B8860B'),
+    ('mid',  '50 $/tCO2\n(IEA ordonnée)', '#FC8D59', '#D73027'),
+    ('high', '75 $/tCO2\n(IEA 2°C)',      '#D73027', '#8B0000'),
 ]
 
 # ══════════════════════════════════════════════════════════════════
-# FIGURE 9 : Charge carbone par secteur (3 scénarios)
+# FIGURE 9 : Carbon burden by sector (3 scenarios)
 # ══════════════════════════════════════════════════════════════════
-print("\n  Génération Figure 9 : Charge carbone par secteur...")
+print("\n  Génération Figure 9 : Carbon burden by sector...")
 
 sec_burden = df.groupby('sector').agg(
     burden_low=('carbon_burden_low',  'mean'),
@@ -59,11 +59,11 @@ fig, ax = plt.subplots(figsize=(13, 7))
 fig.patch.set_facecolor('#FAFAFA')
 
 b1 = ax.barh(x - width, sec_burden['burden_low'],  width, color='#FEE08B',
-             edgecolor='white', linewidth=0.5, label='25 $/tCO₂ (NDC Maroc)')
+             edgecolor='white', linewidth=0.5, label='25 $/tCO2 (NDC Maroc)')
 b2 = ax.barh(x,          sec_burden['burden_mid'],  width, color='#FC8D59',
-             edgecolor='white', linewidth=0.5, label='50 $/tCO₂ (IEA ordonnée)')
+             edgecolor='white', linewidth=0.5, label='50 $/tCO2 (IEA ordered)')
 b3 = ax.barh(x + width,  sec_burden['burden_high'], width, color='#D73027',
-             edgecolor='white', linewidth=0.5, label='75 $/tCO₂ (IEA 2°C SDS)')
+             edgecolor='white', linewidth=0.5, label='75 $/tCO2 (IEA 2°C SDS)')
 
 for bar in b3:
     w = bar.get_width()
@@ -73,9 +73,9 @@ for bar in b3:
 
 ax.set_yticks(x)
 ax.set_yticklabels(sectors, fontsize=10)
-ax.set_xlabel("Charge carbone moyenne (% du chiffre d'affaires)", fontsize=11)
-ax.set_title('Charge carbone par secteur selon les 3 scénarios de taxe\n'
-             'Entreprises cotées marocaines — Simulation 2000–2024',
+ax.set_xlabel("Average carbon burden (% of revenue)", fontsize=11)
+ax.set_title('Carbon burden by sector under 3 tax scenarios\n'
+             'Moroccan listed companies — Simulation 2000–2024',
              fontsize=12, pad=12)
 ax.legend(fontsize=9, loc='lower right')
 ax.grid(True, axis='x', alpha=0.25, linestyle=':')
@@ -88,9 +88,9 @@ plt.close()
 print(f"  OK {os.path.basename(f9)}")
 
 # ══════════════════════════════════════════════════════════════════
-# FIGURE 10 : Impact sur le Z-score — baseline vs scénarios
+# FIGURE 10 : Impact sur le Z-score — baseline vs scenarios
 # ══════════════════════════════════════════════════════════════════
-print("  Génération Figure 10 : Impact Z-score par scénario...")
+print("  Génération Figure 10 : Impact Z-score par scenario...")
 
 fig, axes = plt.subplots(1, 3, figsize=(16, 6), sharey=True)
 fig.patch.set_facecolor('#FAFAFA')
@@ -103,28 +103,28 @@ for i, (sc, label, col_fill, col_line) in enumerate(SCENARIOS):
     diff = z_sc - z_base
 
     ax.fill_between(z_base.index, z_base.values, z_sc.values,
-                    alpha=0.35, color=col_fill, label='Ecart vs baseline')
+                    alpha=0.35, color=col_fill, label='Gap vs baseline')
     ax.plot(z_base.index, z_base.values, color='#1F4E79',
             linewidth=2.2, label='Z-score baseline', zorder=5)
     ax.plot(z_sc.index, z_sc.values, color=col_line,
-            linewidth=2.0, linestyle='--', label='Z-score avec taxe', zorder=5)
+            linewidth=2.0, linestyle='--', label='Z-score with tax', zorder=5)
 
     ax.axhline(2.99, color='#27AE60', linewidth=0.9, linestyle='-.', alpha=0.7)
     ax.axhline(1.81, color='#E74C3C', linewidth=0.9, linestyle='-.', alpha=0.7)
 
     mean_diff = diff.mean()
-    ax.set_title(f'{label}\n(Δ Z-score moyen = {mean_diff:+.3f})',
+    ax.set_title(f'{label}\n(Average Δ Z-score = {mean_diff:+.3f})',
                  fontsize=10, pad=8)
-    ax.set_xlabel('Année', fontsize=9)
+    ax.set_xlabel('Year', fontsize=9)
     if i == 0:
-        ax.set_ylabel('Z-score Altman', fontsize=10)
+        ax.set_ylabel('Altman Z-score', fontsize=10)
     ax.legend(fontsize=7.5)
     ax.grid(True, axis='y', alpha=0.2, linestyle=':')
     ax.set_facecolor('#FAFAFA')
     ax.tick_params(axis='x', rotation=45, labelsize=7)
 
-fig.suptitle("Impact de la taxe carbone sur le Z-score moyen — 3 scénarios\n"
-             "Entreprises cotées marocaines (2000–2024)",
+fig.suptitle("Carbon Tax Impact on Average Z-score — 3 Scenarios\n"
+             "Moroccan Listed Companies (2000–2024)",
              fontsize=12, fontweight='bold')
 plt.tight_layout()
 f10 = os.path.join(FIG, 'fig10_carbon_zscore_impact.png')
@@ -133,15 +133,15 @@ plt.close()
 print(f"  OK {os.path.basename(f10)}")
 
 # ══════════════════════════════════════════════════════════════════
-# FIGURE 11 : Stress-test — taux de détresse baseline vs scénarios
+# FIGURE 11 : Stress-test — taux de distress baseline vs scenarios
 # ══════════════════════════════════════════════════════════════════
-print("  Génération Figure 11 : Stress-test détresse...")
+print("  Génération Figure 11 : Stress-test distress...")
 
 distress_yr = pd.DataFrame({
     'Baseline'   : df.groupby('year')['in_distress'].mean()          * 100,
-    '25 $/tCO₂'  : df.groupby('year')['distress_carbon_low'].mean()  * 100,
-    '50 $/tCO₂'  : df.groupby('year')['distress_carbon_mid'].mean()  * 100,
-    '75 $/tCO₂'  : df.groupby('year')['distress_carbon_high'].mean() * 100,
+    '25 $/tCO2'  : df.groupby('year')['distress_carbon_low'].mean()  * 100,
+    '50 $/tCO2'  : df.groupby('year')['distress_carbon_mid'].mean()  * 100,
+    '75 $/tCO2'  : df.groupby('year')['distress_carbon_high'].mean() * 100,
 })
 
 fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(14, 10),
@@ -159,26 +159,26 @@ for col, col_, sty, lw in zip(distress_yr.columns, colors_lines, styles, widths)
 
 ax_top.fill_between(distress_yr.index,
                      distress_yr['Baseline'],
-                     distress_yr['75 $/tCO₂'],
+                     distress_yr['75 $/tCO2'],
                      alpha=0.10, color='#D73027',
-                     label='Zone de stress additionnel')
-ax_top.set_ylabel("% entreprises en détresse financière", fontsize=11)
-ax_top.set_title("Stress-test taxe carbone : taux de détresse financière\n"
-                  "Entreprises cotées marocaines (2000–2024)",
+                     label='Additional stress zone')
+ax_top.set_ylabel("% firms in financial distress", fontsize=11)
+ax_top.set_title("Carbon tax stress test: financial distress rate\n"
+                  "Moroccan listed companies (2000–2024)",
                   fontsize=12, pad=12)
 ax_top.legend(fontsize=9, loc='upper left')
 ax_top.grid(True, axis='y', alpha=0.25, linestyle=':')
 ax_top.set_facecolor('#FAFAFA')
 ax_top.set_ylim(0, 30)
 
-delta    = distress_yr['75 $/tCO₂'] - distress_yr['Baseline']
+delta    = distress_yr['75 $/tCO2'] - distress_yr['Baseline']
 colors_d = ['#D73027' if v > 0 else '#4575B4' for v in delta.values]
 ax_bot.bar(delta.index, delta.values, color=colors_d,
            edgecolor='white', linewidth=0.5, width=0.7)
 ax_bot.axhline(0, color='black', linewidth=0.8)
-ax_bot.set_ylabel("Δ taux détresse (%)\nvs baseline", fontsize=10)
-ax_bot.set_xlabel("Année", fontsize=10)
-ax_bot.set_title("Surcroît de détresse induit par la taxe 75 $/tCO₂", fontsize=10)
+ax_bot.set_ylabel("Δ distress rate (%)\nvs baseline", fontsize=10)
+ax_bot.set_xlabel("Year", fontsize=10)
+ax_bot.set_title("Additional distress induced by the $75/tCO2 tax", fontsize=10)
 ax_bot.grid(True, axis='y', alpha=0.2)
 ax_bot.set_facecolor('#FAFAFA')
 ax_bot.tick_params(axis='x', rotation=45)
@@ -227,26 +227,26 @@ if os.path.exists(climate_path):
                         fontsize=8.5, color='#333333', fontweight='bold')
 
     plt.colorbar(scatter, ax=ax,
-                 label='SPEI-12 national (← sec | humide →)', shrink=0.8)
+                 label='National SPEI-12 (← dry | humid →)', shrink=0.8)
 
     ax.axhline(2.99, color='#27AE60', linewidth=1.0, linestyle='--',
-               alpha=0.7, label='Zone sûre (Z=2.99)')
+               alpha=0.7, label='Safe zone (Z=2.99)')
     ax.axhline(1.81, color='#E74C3C', linewidth=1.0, linestyle='--',
-               alpha=0.7, label='Zone détresse (Z=1.81)')
+               alpha=0.7, label='Distress zone (Z=1.81)')
     ax.axvline(-1.0, color='#D73027', linewidth=0.9, linestyle=':',
-               alpha=0.6, label='Sécheresse marquée (SPEI=-1)')
+               alpha=0.6, label='Marked drought (SPEI=-1)')
 
-    ax.text(-2.3, 1.90, "DOUBLE\nRISQUE\n(sec + carbone)", fontsize=8,
+    ax.text(-2.3, 1.90, "DOUBLE\nRISK\n(dry + carbon)", fontsize=8,
             color='#8B0000', alpha=0.7,
             bbox=dict(boxstyle='round,pad=0.3', facecolor='#FAECE7', alpha=0.6))
-    ax.text(0.3, 3.90, "ZONE\nFAVORABLE", fontsize=8,
+    ax.text(0.3, 3.90, "FAVORABLE\nZONE", fontsize=8,
             color='#1A5C38', alpha=0.7,
             bbox=dict(boxstyle='round,pad=0.3', facecolor='#E9F7EF', alpha=0.6))
 
-    ax.set_xlabel('SPEI-12 moyen national  (← sécheresse | humidité →)', fontsize=11)
-    ax.set_ylabel('Z-score moyen (baseline)', fontsize=11)
-    ax.set_title('Double exposition climatique : risque physique × risque de transition\n'
-                 'Taille des bulles = charge carbone scénario 50$/tCO₂ | Maroc (2000–2024)',
+    ax.set_xlabel('National average SPEI-12  (← drought | wetness →)', fontsize=11)
+    ax.set_ylabel('Average Z-score (baseline)', fontsize=11)
+    ax.set_title('Double climate exposure: physical risk × transition risk\n'
+                 'Bubble size = carbon burden scenario 50$/tCO₂ | Morocco (2000–2024)',
                  fontsize=12, pad=12)
     ax.legend(fontsize=9)
     ax.grid(True, alpha=0.2, linestyle=':')
@@ -277,7 +277,7 @@ for sc, label, _, _ in SCENARIOS:
     d_sc = df[f'distress_carbon_{sc}'].mean() * 100
     lbl  = (
         label.replace('\n', '  ')
-        .replace('CO₂', 'CO2')
+        .replace('CO2', 'CO2')
         .replace('ordonnée', 'ordonnee')
         .replace('°', ' deg')
     )

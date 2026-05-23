@@ -1,11 +1,11 @@
-"""
+﻿"""
 PHASE 4 - ETAPE 4.4 : Construction du panel final
 ===================================================
 Crée les variables finales et sauvegarde le fichier maître.
 
 Variables créées :
   - spei_x_carbon  : terme d'interaction SPEI × carbon_burden_mid (H3)
-  - zscore_lag1    : Z-score de l'année précédente (modèle dynamique)
+  - zscore_lag1    : Z-score de l'year précédente (modèle dynamique)
   - log_assets     : log(total_assets) si pas déjà présent
   - in_distress    : binaire Z < 1.81
 
@@ -47,13 +47,13 @@ if 'log_assets' not in df.columns and 'total_assets' in df.columns:
     df['log_assets'] = np.log(df['total_assets'].replace(0, np.nan))
     print(f"  OK log_assets créé depuis total_assets")
 
-# ── Variable détresse binaire ─────────────────────────────────────
+# ── Variable distress binaire ─────────────────────────────────────
 if 'in_distress' not in df.columns:
     df['in_distress'] = (df['zscore'] < 1.81).astype(int)
     print(f"  OK in_distress créé (Z < 1.81)")
 
 taux_detresse = df['in_distress'].mean() * 100
-print(f"     Taux de détresse global : {taux_detresse:.1f}%")
+print(f"     Distress rate global : {taux_detresse:.1f}%")
 
 # ── Dummies sectorielles ──────────────────────────────────────────
 sector_dummies = pd.get_dummies(df['sector'], prefix='sec', drop_first=True)
@@ -102,7 +102,7 @@ print(f"  OK OUTPUT FINAL PHASE 4 : panel_final_merged.csv")
 print(f"{'=' * 60}")
 print(f"  Observations : {len(panel_final)}")
 print(f"  Entreprises  : {panel_final['firm_id'].nunique()}")
-print(f"  Années       : {panel_final['year'].min()} – {panel_final['year'].max()}")
+print(f"  Years       : {panel_final['year'].min()} – {panel_final['year'].max()}")
 print(f"  Colonnes     : {panel_final.shape[1]}")
 print(f"\n  ATTENTION : Conservez une copie de sauvegarde avant toute")
 print(f"     transformation ultérieure !")

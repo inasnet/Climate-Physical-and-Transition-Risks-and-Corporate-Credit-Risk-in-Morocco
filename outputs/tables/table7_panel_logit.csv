@@ -1,0 +1,8 @@
+Variable,Logit_coef,Odds_ratio,SE,p-value,Sig.
+SPEI-12 (H1),-2.7927,0.0613,,,n.s.
+CO2 burden (H2),251.1485,1.1813911405123509e+109,,,n.s.
+Interaction H3,16.2174,11044515.0413,,,n.s.
+Size,-0.0014,0.9986,,,n.s.
+Leverage,1.6443,5.1775,,,n.s.
+ROA,-3.7811,0.0228,,,n.s.
+Pseudo-R2,0.6114,,,,

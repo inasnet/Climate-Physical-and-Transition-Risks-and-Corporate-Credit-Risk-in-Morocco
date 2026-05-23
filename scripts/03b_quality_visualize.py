@@ -1,11 +1,11 @@
-"""
+﻿"""
 PHASE 1 - ETAPES 5, 6 & 7 : Vérification qualité + Graphiques
 ====================================================================
 Produit 4 figures dans outputs/figures/ :
-1. SPEI national par année (barplot coloré)
-2. Heatmap régions × années
-3. Distribution du SPEI par région (boxplots)
-4. Carte approx. du Maroc avec SPEI moyen par région
+1. SPEI national par year (barplot coloré)
+2. Heatmap regions × years
+3. Distribution du SPEI par region (boxplots)
+4. Carte approx. du Maroc avec SPEI moyen par region
 ====================================================================
 """
 
@@ -58,7 +58,7 @@ print(f"\n  SPEI min global       : {climate.spei12_mean.min():.3f}")
 print(f"  SPEI max global       : {climate.spei12_mean.max():.3f}")
 print(f"  SPEI mean global      : {climate.spei12_mean.mean():.3f}")
 print(f"\n  Doublons (region+year): {climate.duplicated(['region','year']).sum()}")
-print(f"  Années attendues      : 25  |  Régions : 12  |  Total : 300")
+print(f"  Years attendues      : 25  |  Regions : 12  |  Total : 300")
 print(f"  Lignes réelles        : {len(climate)} ✓" if len(climate)==300 else "  ⚠ Nombre de lignes inattendu")
 
 years   = sorted(climate['year'].unique())
@@ -66,7 +66,7 @@ regions = climate['region'].unique()
 national = climate.groupby('year')['spei12_mean'].mean()
 
 # ═══════════════════════════════════════════════════════════════
-# FIGURE 1 : SPEI national par année
+# FIGURE 1 : SPEI national par year
 # ═══════════════════════════════════════════════════════════════
 print("\n  Génération Figure 1 : SPEI national...")
 fig, ax = plt.subplots(figsize=(14, 6))
@@ -89,7 +89,7 @@ ax.axhline(-0.5, color='#FC8D59', linewidth=0.8, linestyle='--', alpha=0.6)
 ax.axhline(-1.0, color='#D73027', linewidth=1.0, linestyle='--', alpha=0.7)
 ax.axhline(-1.5, color='#8B0000', linewidth=1.2, linestyle='--', alpha=0.8)
 
-# Annoter les années extrêmes
+# Annoter les years extrêmes
 for year, val in national.items():
     if abs(val) > 1.2:
         ax.annotate(f'{val:.2f}', xy=(year, val),
@@ -97,20 +97,20 @@ for year, val in national.items():
                     ha='center', fontsize=8.5, color='#333333', fontweight='bold')
 
 legend_patches = [
-    mpatches.Patch(color='#8B0000', label='Sécheresse sévère (SPEI ≤ -1.5)'),
-    mpatches.Patch(color='#D73027', label='Sécheresse marquée (-1.5 < SPEI ≤ -1.0)'),
-    mpatches.Patch(color='#FC8D59', label='Sécheresse modérée (-1.0 < SPEI ≤ -0.5)'),
-    mpatches.Patch(color='#FEE08B', label='Légèrement sec (-0.5 < SPEI ≤ 0)'),
-    mpatches.Patch(color='#91BFDB', label='Normal à humide (SPEI > 0)'),
-    mpatches.Patch(color='#4575B4', label='Humide (SPEI > 0.5)'),
+    mpatches.Patch(color='#8B0000', label='Severe drought (SPEI <= -1.5)'),
+    mpatches.Patch(color='#D73027', label='Marked drought (-1.5 < SPEI <= -1.0)'),
+    mpatches.Patch(color='#FC8D59', label='Moderate drought (-1.0 < SPEI <= -0.5)'),
+    mpatches.Patch(color='#FEE08B', label='Slightly dry (-0.5 < SPEI <= 0)'),
+    mpatches.Patch(color='#91BFDB', label='Normal to wet (SPEI > 0)'),
+    mpatches.Patch(color='#4575B4', label='Humid (SPEI > 0.5)'),
 ]
 ax.legend(handles=legend_patches, loc='upper right', fontsize=8.5,
           framealpha=0.9, ncol=2)
 
-ax.set_xlabel('Année', fontsize=12)
-ax.set_ylabel('SPEI-12 moyen national', fontsize=12)
-ax.set_title('Indice de sécheresse SPEI-12 — Maroc (2000–2024)\n'
-             'Source : calibré sur données BAM, HCP et SPEI Global Drought Monitor',
+ax.set_xlabel('Year', fontsize=12)
+ax.set_ylabel('National average SPEI-12', fontsize=12)
+ax.set_title('SPEI-12 Drought Index — Morocco (2000–2024)\n'
+             'Source: calibrated on BAM, HCP and SPEI Global Drought Monitor data',
              fontsize=13, pad=12)
 ax.set_xticks(years)
 ax.set_xticklabels(years, rotation=45, ha='right', fontsize=9)
@@ -122,15 +122,15 @@ plt.tight_layout()
 f1 = os.path.join(FIG, 'fig1_spei_national_2000_2024.png')
 plt.savefig(f1, dpi=150, bbox_inches='tight')
 plt.close()
-print(f"  ✓  Sauvegardé : {f1}")
+print(f"  ✓  Saved : {f1}")
 
 # ═══════════════════════════════════════════════════════════════
-# FIGURE 2 : Heatmap régions × années
+# FIGURE 2 : Heatmap regions × years
 # ═══════════════════════════════════════════════════════════════
 print("  Génération Figure 2 : Heatmap...")
 pivot = climate.pivot(index='region', columns='year', values='spei12_mean')
 
-# Réordonner les régions du Nord au Sud
+# Réordonner les regions du Nord au Sud
 order = [
     'Tanger-Tetouan-Al Hoceima', 'Oriental', 'Fes-Meknes',
     'Rabat-Sale-Kenitra', 'Beni Mellal-Khenifra', 'Casablanca-Settat',
@@ -147,10 +147,10 @@ sns.heatmap(pivot, cmap='RdBu', center=0, vmin=-2.5, vmax=1.5,
             linewidths=0.3, linecolor='white',
             cbar_kws={'label': 'SPEI-12', 'shrink': 0.85}, ax=ax)
 
-ax.set_title('SPEI-12 par région et par année — Maroc (2000–2024)\n'
-             '← Nord (humide)  …  Sud (aride) →  |  Rouge = sécheresse  |  Bleu = humidité',
+ax.set_title('SPEI-12 by Region and Year — Morocco (2000–2024)\n'
+             '← North (humid)  …  South (arid) →  |  Red = drought  |  Blue = humidity',
              fontsize=13, pad=14)
-ax.set_xlabel('Année', fontsize=11)
+ax.set_xlabel('Year', fontsize=11)
 ax.set_ylabel('')
 ax.tick_params(axis='x', rotation=45, labelsize=9)
 ax.tick_params(axis='y', rotation=0, labelsize=9)
@@ -159,10 +159,10 @@ plt.tight_layout()
 f2 = os.path.join(FIG, 'fig2_spei_heatmap_regions.png')
 plt.savefig(f2, dpi=150, bbox_inches='tight')
 plt.close()
-print(f"  ✓  Sauvegardé : {f2}")
+print(f"  ✓  Saved : {f2}")
 
 # ═══════════════════════════════════════════════════════════════
-# FIGURE 3 : Distribution du SPEI par région (boxplots)
+# FIGURE 3 : Distribution du SPEI par region (boxplots)
 # ═══════════════════════════════════════════════════════════════
 print("  Génération Figure 3 : Boxplots...")
 fig, ax = plt.subplots(figsize=(13, 7))
@@ -178,7 +178,7 @@ bp = ax.boxplot(data_box, vert=True, patch_artist=True,
                 capprops=dict(linewidth=1.2),
                 flierprops=dict(marker='o', markersize=4, alpha=0.5))
 
-# Colorier selon la médiane
+# Colorier selon la mediane
 medians = [np.median(d) for d in data_box]
 for patch, med in zip(bp['boxes'], medians):
     if   med <= -1.0: patch.set_facecolor('#FC8D59')
@@ -187,14 +187,14 @@ for patch, med in zip(bp['boxes'], medians):
     else:             patch.set_facecolor('#D9EAD3')
 
 ax.axhline(-1.0, color='#D73027', linewidth=1.0, linestyle='--', alpha=0.7,
-           label='Seuil sécheresse (SPEI = -1.0)')
+           label='Drought threshold (SPEI = -1.0)')
 ax.axhline( 0.0, color='#666666', linewidth=0.8, linestyle='-',  alpha=0.4)
 
 ax.set_xticks(range(1, len(order_box)+1))
 ax.set_xticklabels(labels_box, fontsize=7.5)
 ax.set_ylabel('SPEI-12', fontsize=11)
-ax.set_title('Distribution du SPEI-12 par région — Maroc (2000–2024)\n'
-             'Régions triées de la plus sèche (gauche) à la plus humide (droite)',
+ax.set_title('Distribution of SPEI-12 by Region — Morocco (2000–2024)\n'
+             'Regions sorted from driest (left) to wettest (right)',
              fontsize=12, pad=12)
 ax.legend(fontsize=9)
 ax.grid(True, axis='y', alpha=0.25, linestyle=':')
@@ -204,7 +204,7 @@ plt.tight_layout()
 f3 = os.path.join(FIG, 'fig3_spei_boxplots_regions.png')
 plt.savefig(f3, dpi=150, bbox_inches='tight')
 plt.close()
-print(f"  ✓  Sauvegardé : {f3}")
+print(f"  ✓  Saved : {f3}")
 
 # ═══════════════════════════════════════════════════════════════
 # FIGURE 4 : Carte approx. + profil temporel combiné
@@ -254,15 +254,15 @@ ax_map.set_xlim(-18, 0)
 ax_map.set_ylim(25, 37)
 ax_map.set_xlabel('Longitude', fontsize=9)
 ax_map.set_ylabel('Latitude', fontsize=9)
-ax_map.set_title('SPEI-12 moyen\n2000–2024\n(rouge = sec, bleu = humide)', fontsize=10)
+ax_map.set_title('Average SPEI-12\n2000–2024\n(red = dry, blue = wet)', fontsize=10)
 ax_map.tick_params(labelsize=8)
 
 sm = plt.cm.ScalarMappable(cmap=cmap,
      norm=plt.Normalize(vmin=spei_vals.min(), vmax=spei_vals.max()))
 sm.set_array([])
-plt.colorbar(sm, ax=ax_map, fraction=0.035, pad=0.04, label='SPEI-12 moyen')
+plt.colorbar(sm, ax=ax_map, fraction=0.035, pad=0.04, label='Average SPEI-12')
 
-# ── Profil Top 3 régions les plus sèches ─────────────────────────
+# ── Profil Top 3 driest regions ─────────────────────────
 top_dry = region_data.nsmallest(3, 'spei_mean')['region'].tolist()
 colors_dry = ['#8B0000', '#D73027', '#FC8D59']
 for reg, col in zip(top_dry, colors_dry):
@@ -271,14 +271,14 @@ for reg, col in zip(top_dry, colors_dry):
                 linewidth=1.8, label=reg.split('-')[0], marker='o', markersize=3)
 ax_top.axhline(-1.0, color='gray', linewidth=0.8, linestyle='--', alpha=0.5)
 ax_top.axhline( 0.0, color='gray', linewidth=0.6, linestyle='-',  alpha=0.3)
-ax_top.set_title('Top 3 régions les plus sèches', fontsize=10)
+ax_top.set_title('Top 3 driest regions', fontsize=10)
 ax_top.set_ylabel('SPEI-12', fontsize=9)
 ax_top.legend(fontsize=8)
 ax_top.grid(True, alpha=0.2)
 ax_top.tick_params(labelsize=8)
 ax_top.set_xticks(years[::4])
 
-# ── Profil Bot 3 régions les plus humides ────────────────────────
+# ── Profil Bot 3 regions les plus humides ────────────────────────
 top_wet = region_data.nlargest(3, 'spei_mean')['region'].tolist()
 colors_wet = ['#4575B4', '#74ADD1', '#ABD9E9']
 for reg, col in zip(top_wet, colors_wet):
@@ -286,21 +286,21 @@ for reg, col in zip(top_wet, colors_wet):
     ax_bot.plot(sub['year'], sub['spei12_mean'], color=col,
                 linewidth=1.8, label=reg.split('-')[0], marker='o', markersize=3)
 ax_bot.axhline(0.0, color='gray', linewidth=0.6, linestyle='-', alpha=0.3)
-ax_bot.set_title('Top 3 régions les plus humides', fontsize=10)
+ax_bot.set_title('Top 3 wettest regions', fontsize=10)
 ax_bot.set_ylabel('SPEI-12', fontsize=9)
-ax_bot.set_xlabel('Année', fontsize=9)
+ax_bot.set_xlabel('Year', fontsize=9)
 ax_bot.legend(fontsize=8)
 ax_bot.grid(True, alpha=0.2)
 ax_bot.tick_params(labelsize=8)
 ax_bot.set_xticks(years[::4])
 
-fig.suptitle('Analyse spatiale et temporelle du SPEI-12 — Maroc (2000–2024)',
+fig.suptitle('Spatial and Temporal Analysis of SPEI-12 — Morocco (2000–2024)',
              fontsize=14, fontweight='bold', y=1.01)
 
 f4 = os.path.join(FIG, 'fig4_spei_carte_profils.png')
 plt.savefig(f4, dpi=150, bbox_inches='tight')
 plt.close()
-print(f"  ✓  Sauvegardé : {f4}")
+print(f"  ✓  Saved : {f4}")
 
 # ═══════════════════════════════════════════════════════════════
 # RAPPORT FINAL

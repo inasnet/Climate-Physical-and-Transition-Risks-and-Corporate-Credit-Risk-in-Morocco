@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 3 - ETAPE 3.2 : Intensités CO2 sectorielles + Taxe carbone
 =================================================================
 Source : fichiers IEA téléchargés (data/raw/)
@@ -6,7 +6,7 @@ Source : fichiers IEA téléchargés (data/raw/)
   - Carbon_intensity_of_industry_energy_consumption_-_Morocco.csv
   - Final_energy_carbon_intensity_-_Morocco.csv
 
-Scénarios taxe carbone :
+Scenarios taxe carbone :
   - Bas   : 25 $/tCO2 (NDC Maroc)
   - Moyen : 50 $/tCO2 (IEA transition ordonnée)
   - Haut  : 75 $/tCO2 (IEA 2°C SDS)
@@ -131,22 +131,22 @@ for _, row in intensity_df.iterrows():
     bar = "#" * int(row['co2_intensity_kgCO2_per_MAD'] * 15)
     print(f"  {row['sector']:<35} {row['co2_intensity_kgCO2_per_MAD']:>10.4f}  {bar}")
 
-# ── Scénarios de taxe carbone ─────────────────────────────────────
+# ── Scenarios de taxe carbone ─────────────────────────────────────
 # Conversion : 25$/tCO2 → 25/1000 $/kgCO2 × 10 MAD/$ = 0.25 MAD/kgCO2
 usd_to_mad = 10.0
 scenarios  = {'low': 25, 'mid': 50, 'high': 75}
 
-print(f"\n  Scénarios taxe carbone (1 USD = {usd_to_mad} MAD) :")
+print(f"\n  Scenarios taxe carbone (1 USD = {usd_to_mad} MAD) :")
 print("  " + "-" * 50)
 for name, tax_usd in scenarios.items():
     tax_mad_per_kg = (tax_usd / 1000) * usd_to_mad
     intensity_df[f'tax_mad_per_kgCO2_{name}'] = tax_mad_per_kg
-    print(f"  Scénario {name:4s} ({tax_usd:2d} $/tCO2) -> {tax_mad_per_kg:.4f} MAD/kgCO2")
+    print(f"  Scenario {name:4s} ({tax_usd:2d} $/tCO2) -> {tax_mad_per_kg:.4f} MAD/kgCO2")
 
 # ── Sauvegarde ───────────────────────────────────────────────────
 out_path = os.path.join(OUT, 'co2_intensity_sectors.csv')
 intensity_df.to_csv(out_path, index=False)
 
-print(f"\n  OK Sauvegardé : data/processed/co2_intensity_sectors.csv")
+print(f"\n  OK Saved : data/processed/co2_intensity_sectors.csv")
 print(f"  Dimensions   : {intensity_df.shape[0]} secteurs × {intensity_df.shape[1]} colonnes")
 print("\n  OK ETAPE 3.2 terminée — lancez maintenant 09_carbon_cost.py")

@@ -1,0 +1,7 @@
+Variable,N firmes,t-ADF moyen,% rej.H0 (unit-root),Stationnaire?
+Z-score,10,-2.47,30%,⚠ Partiel
+SPEI-12,10,-2.604,30%,⚠ Partiel
+Carbon burden,3,-0.178,0%,✗ Non
+Log(Assets),10,-178112760336755.22,30%,⚠ Partiel
+Leverage,10,-97675794865930.22,30%,⚠ Partiel
+ROA,10,-1.73,20%,✗ Non

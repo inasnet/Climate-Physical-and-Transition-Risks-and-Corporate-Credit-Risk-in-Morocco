@@ -1,11 +1,11 @@
-"""
-PHASE 1 - ETAPE 4 : Agrégation annuelle par région
+﻿"""
+PHASE 1 - ETAPE 4 : Agrégation annuelle par region
 ====================================================================
-Calcul des indicateurs annuels de sécheresse :
-- spei12_mean         : moyenne SPEI-12 de l'année (indicateur principal)
-- spei12_min          : valeur minimale (pire mois de l'année)
-- drought_months      : nb de mois avec SPEI < -1.0 (sécheresse modérée)
-- severe_drought_months: nb de mois avec SPEI < -1.5 (sécheresse sévère)
+Calcul des indicateurs annuels de drought :
+- spei12_mean         : moyenne SPEI-12 de l'year (indicateur principal)
+- spei12_min          : valeur minimale (pire mois de l'year)
+- drought_months      : nb de mois avec SPEI < -1.0 (drought modérée)
+- severe_drought_months: nb de mois avec SPEI < -1.5 (drought sévère)
 - drought_dummy       : 1 si spei12_mean < -1.0 (variable binaire)
 ====================================================================
 """
@@ -17,7 +17,7 @@ import os
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 print("=" * 55)
-print("  ETAPE 4 : Agrégation annuelle par région")
+print("  ETAPE 4 : Agrégation annuelle par region")
 print("=" * 55)
 
 # Charger les données
@@ -26,7 +26,7 @@ climate = pd.read_csv(os.path.join(BASE, 'data/processed/climate_morocco_2000_20
 print(f"\n  Données chargées : {len(climate)} lignes")
 print(f"  Colonnes : {list(climate.columns)}")
 
-# Ajouter variable binaire : année de sécheresse marquée
+# Ajouter variable binaire : year de drought marquée
 climate['drought_year']        = (climate['spei12_mean'] < -1.0).astype(int)
 climate['moderate_drought']    = (climate['spei12_mean'] < -0.5).astype(int)
 climate['severe_drought_year'] = (climate['spei12_mean'] < -1.5).astype(int)
@@ -44,8 +44,8 @@ print(f"  - drought_year         : {climate['drought_year'].sum()} obs (SPEI < -
 print(f"  - moderate_drought     : {climate['moderate_drought'].sum()} obs (SPEI < -0.5)")
 print(f"  - severe_drought_year  : {climate['severe_drought_year'].sum()} obs (SPEI < -1.5)")
 
-# ── Statistiques descriptives par région ─────────────────────────
-print("\n  Statistiques SPEI par région (2000-2024) :")
+# ── Statistiques descriptives par region ─────────────────────────
+print("\n  Statistiques SPEI par region (2000-2024) :")
 print("  " + "-" * 75)
 
 stats = climate.groupby('region').agg(
@@ -55,11 +55,11 @@ stats = climate.groupby('region').agg(
     worst_year=('spei12_mean', 'idxmin'),
 ).round(3)
 
-# Ajouter l'année la plus sèche
+# Ajouter l'year la plus sèche
 worst_spei = climate.loc[climate.groupby('region')['spei12_mean'].idxmin()][['region','year','spei12_mean']]
 worst_spei = worst_spei.set_index('region')
 
-print(f"\n  {'Région':<38} {'SPEI moy':>9} {'Ecart-t':>9} {'Années sèches':>14} {'Pire année':>12}")
+print(f"\n  {'Region':<38} {'SPEI moy':>9} {'Ecart-t':>9} {'Years sèches':>14} {'Pire year':>12}")
 print("  " + "-" * 85)
 for reg in climate['region'].unique():
     row = climate[climate['region'] == reg]
@@ -70,19 +70,19 @@ for reg in climate['region'].unique():
     worst_v = row['spei12_mean'].min()
     print(f"  {reg:<38} {spei_m:>+9.3f} {spei_s:>9.3f} {dry:>14} {worst_y:>8} ({worst_v:+.2f})")
 
-# ── Profil national par année ─────────────────────────────────────
-print("\n  Profil SPEI national par année :")
+# ── Profil national par year ─────────────────────────────────────
+print("\n  Profil SPEI national par year :")
 print("  " + "-" * 55)
 national = climate.groupby('year')['spei12_mean'].mean()
 for year, val in national.items():
     if val < -1.5:
         tag = "  ◄ SECHERESSE SEVERE"
     elif val < -1.0:
-        tag = "  ◄ Sécheresse marquée"
+        tag = "  ◄ Drought marquée"
     elif val < -0.5:
-        tag = "  ◄ Sécheresse modérée"
+        tag = "  ◄ Drought modérée"
     elif val > 0.5:
-        tag = "  ► Année humide"
+        tag = "  ► Year humide"
     else:
         tag = ""
     bar_len = int(abs(val) * 8)

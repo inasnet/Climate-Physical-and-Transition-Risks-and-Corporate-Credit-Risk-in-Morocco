@@ -1,4 +1,4 @@
-"""
+﻿"""
 SCRAPER AMMC — Téléchargement et extraction des états financiers
 =================================================================
 Ce script :
@@ -34,7 +34,7 @@ VERIFY_SSL = False   # mettre True si vous avez installé les certificats
 # ── Configuration ────────────────────────────────────────────────
 OUTPUT_DIR   = "data/raw/pdfs_ammc"       # dossier de stockage PDFs
 OUTPUT_CSV   = "data/processed/financial_raw.csv"
-YEARS = list(range(2015, 2025))                  # TEST RAPIDE : une seule année
+YEARS = list(range(2015, 2025))                  # TEST RAPIDE : une seule year
 # YEARS      = list(range(2015, 2025))    # VERSION COMPLÈTE : 2015 à 2024
 DELAY        = 2                          # secondes entre chaque requête (respecter le serveur)
 
@@ -340,7 +340,7 @@ def main():
     print("  SCRAPER AMMC — États Financiers des Sociétés Cotées")
     print("=" * 65)
     print(f"  Sociétés : {len(COMPANIES)}")
-    print(f"  Années   : {YEARS[0]} – {YEARS[-1]}")
+    print(f"  Years   : {YEARS[0]} – {YEARS[-1]}")
     print(f"  Total tentatives : ~{len(COMPANIES) * len(YEARS)}")
     print()
 

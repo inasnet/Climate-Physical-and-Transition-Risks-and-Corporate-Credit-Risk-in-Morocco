@@ -1,5 +1,5 @@
-"""
-PHASE 2 - ETAPE 3 : Calcul du Z-score Altman + nettoyage agressif
+﻿"""
+PHASE 2 - ETAPE 3 : Calcul du Altman Z-score + nettoyage agressif
 ====================================================================
 """
 
@@ -11,7 +11,7 @@ import os
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 print("=" * 70)
-print("  PHASE 2 — ETAPE 3 : Calcul Z-score Altman")
+print("  PHASE 2 — ETAPE 3 : Calcul Altman Z-score")
 print("=" * 70)
 
 # ════════════════════════════════════════════════════════════════
@@ -84,7 +84,7 @@ for col, limit in upper_limits.items():
     if col in df.columns:
         df.loc[df[col].abs() > limit, col] = np.nan
 
-# Supprimer fausses valeurs type années
+# Supprimer fausses valeurs type years
 fake_year_values = [2019, 2020, 2021, 2022, 2023, 2024]
 
 for col in ["total_assets", "revenue", "market_cap", "ebit"]:
@@ -332,7 +332,7 @@ print("\n── Statistiques Z-score ──")
 print(df["zscore"].describe().round(3))
 
 if "sector" in df.columns:
-    print("\n── Taux de détresse par secteur ──")
+    print("\n── Distress rate by sector ──")
     sector_report = df.groupby("sector").agg(
         observations=("zscore", "count"),
         zscore_moyen=("zscore", "mean"),

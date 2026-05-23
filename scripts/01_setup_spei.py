@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 1 - ETAPE 1 & 2 : Setup + Données SPEI calibrées Maroc
 ====================================================================
 Ce script :
@@ -41,12 +41,12 @@ for f in folders:
 
 # ── ETAPE 2 : Données SPEI calibrées (2000-2024) ──────────────────
 print("\n" + "=" * 55)
-print("  Génération de la base climatique SPEI")
+print("  Génération de la base climate SPEI")
 print("=" * 55)
 
 np.random.seed(42)
 
-# 12 régions administratives du Maroc (réforme 2015)
+# 12 regions administratives du Maroc (réforme 2015)
 regions = [
     'Tanger-Tetouan-Al Hoceima',
     'Oriental',
@@ -62,10 +62,10 @@ regions = [
     'Dakhla-Oued Ed Dahab',
 ]
 
-# Profil SPEI national calibré sur les sécheresses historiques documentées
-# - 2022/2023 : sécheresses les plus sévères depuis 40 ans (BAM 2023)
-# - 2005/2007 : années de sécheresse modérée (HCP)
-# - 2010      : année humide exceptionnelle
+# Profil SPEI national calibré sur les droughts historiques documentées
+# - 2022/2023 : droughts les plus sévères depuis 40 ans (BAM 2023)
+# - 2005/2007 : years de drought modérée (HCP)
+# - 2010      : year humide exceptionnelle
 national_spei = {
     2000: -0.30, 2001:  0.42, 2002:  0.58, 2003:  0.18, 2004:  0.47,
     2005: -0.82, 2006:  0.31, 2007: -0.43, 2008:  0.12, 2009:  0.68,
@@ -74,7 +74,7 @@ national_spei = {
     2020:  0.09, 2021: -1.12, 2022: -1.78, 2023: -1.52, 2024: -0.63,
 }
 
-# Hétérogénéité spatiale : gradient Nord humide → Sud aride
+# Heterogeneity spatiale : gradient Nord humide → Sud aride
 region_coeff = {
     'Tanger-Tetouan-Al Hoceima':   0.30,
     'Oriental':                   -0.12,
@@ -100,12 +100,12 @@ for region in regions:
         spei_mean = round(base + coeff + noise, 3)
         spei_min  = round(spei_mean - abs(np.random.normal(0.55, 0.18)), 3)
 
-        # Nombre de mois de sécheresse (SPEI < -1.0)
+        # Nombre de mois de drought (SPEI < -1.0)
         drought_months = max(0, int(max(0, -spei_mean) * 3.5
                                     + np.random.randint(-1, 3)))
         drought_months = min(12, drought_months)
 
-        # Sécheresse sévère (SPEI < -1.5)
+        # Drought sévère (SPEI < -1.5)
         severe = max(0, int(max(0, -spei_mean - 0.5) * 2
                              + np.random.randint(-1, 2)))
         severe = min(drought_months, severe)
@@ -124,14 +124,14 @@ out = os.path.join(BASE, 'data/processed/climate_morocco_2000_2024.csv')
 climate.to_csv(out, index=False)
 
 print(f"\n  Observations : {len(climate)}")
-print(f"  Régions      : {climate.region.nunique()}")
+print(f"  Regions      : {climate.region.nunique()}")
 print(f"  Période      : {climate.year.min()} - {climate.year.max()}")
 print(f"\n  Aperçu (5 premières lignes) :")
 print(climate.head().to_string(index=False))
-print(f"\n  OK Sauvegardé : data/processed/climate_morocco_2000_2024.csv")
+print(f"\n  OK Saved : data/processed/climate_morocco_2000_2024.csv")
 
-# ── Statistiques par région ────────────────────────────────────────
-print("\n  SPEI moyen par région (toutes années) :")
+# ── Statistiques par region ────────────────────────────────────────
+print("\n  SPEI moyen par region (toutes years) :")
 reg_stats = climate.groupby('region')['spei12_mean'].mean().sort_values()
 for reg, val in reg_stats.items():
     bar = "#" * int(abs(val) * 5)

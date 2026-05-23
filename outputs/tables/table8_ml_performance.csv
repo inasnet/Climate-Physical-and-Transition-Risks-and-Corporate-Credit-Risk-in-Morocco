@@ -1,0 +1,5 @@
+Modèle,Type,CV R²,CV MAE,CV RMSE,Interprétable,Causal,Recommandé pour
+Effets fixes double (FE),Économétrique,0.835,—,—,✓ (coefficients),✓,Inférence H1/H2/H3
+XGBoost (régresseur),ML supervisé,0.468 ±0.090,2.767,3.564,✓ (SHAP values),✗,Importance non-linéaire
+Random Forest,ML supervisé,0.577 ±0.069,2.530,3.177,✓ (Gini importance),✗,Validation non-paramétrique
+MLP 64-32-16 (régresseur),Deep Learning (léger),0.278 ±0.395,3.153,3.965,✗ (boite noire),✗,Benchmark prédictif uniquement

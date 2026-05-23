@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 4 - ETAPE 4.2 : Fusion des trois bases de données
 ==========================================================
 Fusionne :
@@ -41,7 +41,7 @@ financial_path = first_existing([
 climate_path = first_existing([
     os.path.join(OUT, 'climate_morocco_spei_2000_2024.csv'),
     os.path.join(OUT, 'climate_morocco_2000_2024.csv'),
-], 'climatique')
+], 'climate')
 carbon_path = first_existing([
     os.path.join(OUT, 'carbon_tax_panel.csv'),
 ], 'carbone')
@@ -52,7 +52,7 @@ climate = pd.read_csv(climate_path)
 
 print(f"\n  Panel financier : {len(fin)} obs")
 print(f"  Taxe carbone    : {len(carbon)} obs")
-print(f"  Base climatique : {len(climate)} obs")
+print(f"  Base climate : {len(climate)} obs")
 
 # ── Étape 1 : Panel financier + taxe carbone (firm_id + year) ────
 carbon_cols = [
@@ -67,9 +67,9 @@ df = fin.merge(carbon, on=['firm_id', 'year'], how='left')
 print(f"\n  Après fusion financier + carbone : {len(df)} obs")
 print(f"  Valeurs manquantes carbon_burden_mid : {df['carbon_burden_mid'].isna().sum()}")
 
-# ── Étape 2 : Résultat + base climatique (region + year) ─────────
+# ── Étape 2 : Résultat + base climate (region + year) ─────────
 df = df.merge(climate, on=['region', 'year'], how='left')
-print(f"  Après fusion + climatique        : {len(df)} obs")
+print(f"  Après fusion + climate        : {len(df)} obs")
 print(f"  Valeurs manquantes spei12_mean   : {df['spei12_mean'].isna().sum()}")
 
 # ── Étape 3 : Valeurs manquantes par variable ─────────────────────
@@ -87,7 +87,7 @@ else:
 out_path = os.path.join(OUT, 'panel_merged_raw.csv')
 df.to_csv(out_path, index=False)
 
-print(f"\n  OK Sauvegardé : data/processed/panel_merged_raw.csv")
+print(f"\n  OK Saved : data/processed/panel_merged_raw.csv")
 print(f"  Dimensions   : {df.shape[0]} lignes × {df.shape[1]} colonnes")
 print(f"\n  OK ETAPE 4.2 terminée")
 print(f"  Prochaine etape : python 13_missing_values.py")

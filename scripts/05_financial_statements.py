@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 2 - ETAPE 2 : Chargement et nettoyage des états financiers réels
 ====================================================================
 Source : Données collectées par scraper_ammc.py (financial_raw.csv)
@@ -9,7 +9,7 @@ Il effectue :
   1. Chargement du financial_raw.csv collecté par le scraper
   2. Merge avec companies_list pour ajouter ticker + infos secteur
   3. Nettoyage : valeurs aberrantes, négatifs impossibles
-  4. Imputation des valeurs manquantes (médiane sectorielle)
+  4. Imputation des valeurs manquantes (mediane sectorielle)
   5. Rapport de qualité complet
   6. Sauvegarde finale dans financial_raw.csv (écrase la version simulée)
 ====================================================================
@@ -128,13 +128,13 @@ for col in cols_present + (['market_cap'] if 'market_cap' in df_raw.columns else
 print("\n  ── Imputation des valeurs manquantes ────────────────────")
 
 # 5a. market_cap : souvent absent (non collecté par scraper)
-#     → imputer par P/B ratio médian sectoriel × (actif - dettes)
+#     → imputer par P/B ratio median sectoriel × (actif - dettes)
 if 'market_cap' in df_raw.columns:
     pct_market_cap = df_raw['market_cap'].notna().mean() * 100
     print(f"  market_cap disponible à {pct_market_cap:.1f}% "
-          f"— imputation P/B médian sectoriel pour le reste")
+          f"— imputation P/B median sectoriel pour le reste")
 
-    # P/B médians par secteur (calibrés sur BVC)
+    # P/B medians by sector (calibrés sur BVC)
     pb_secteur = {
         "Agro-alimentaire & Boissons": 2.5,
         "Materiaux de construction":   2.0,
@@ -159,7 +159,7 @@ if 'market_cap' in df_raw.columns:
         )
 
 # 5b. Variables financières secondaires
-#     → imputation par médiane sectorielle × année
+#     → imputation par mediane sectorielle × year
 for col in ['current_assets', 'current_liabilities', 'retained_earnings',
             'ebit', 'total_debt']:
     if col not in df_raw.columns:
@@ -168,11 +168,11 @@ for col in ['current_assets', 'current_liabilities', 'retained_earnings',
     if n_avant_imp == 0:
         continue
 
-    # Médiane sectorielle par année
+    # Median sectorielle par year
     mediane = df_raw.groupby(['sector', 'year'])[col].transform('median')
     df_raw[col] = df_raw[col].fillna(mediane)
 
-    # Si toujours manquant (secteur/année sans données), médiane globale
+    # Si toujours manquant (secteur/year sans données), mediane globale
     mediane_globale = df_raw[col].median()
     df_raw[col] = df_raw[col].fillna(mediane_globale)
 
@@ -180,7 +180,7 @@ for col in ['current_assets', 'current_liabilities', 'retained_earnings',
     print(f"  {col:<28} : {n_avant_imp} → {n_apres_imp} manquants")
 
 # 5c. Imputer total_assets et revenue par interpolation temporelle
-#     (meilleur que médiane pour des séries continues par entreprise)
+#     (meilleur que mediane pour des séries continues par entreprise)
 for col in ['total_assets', 'revenue']:
     if col not in df_raw.columns:
         continue
@@ -191,7 +191,7 @@ for col in ['total_assets', 'revenue']:
                    .groupby('firm_id')[col]
                    .transform(lambda s: s.interpolate(method='linear',
                                                        limit_direction='both')))
-    # Résiduel → médiane sectorielle
+    # Résiduel → mediane sectorielle
     med = df_raw.groupby('sector')[col].transform('median')
     df_raw[col] = df_raw[col].fillna(med)
     n_apres_imp = df_raw[col].isna().sum()
@@ -247,6 +247,6 @@ print(df_raw[cols_apercu].head(3).to_string(index=False))
 
 # Sauvegarde (écrase financial_raw.csv avec version nettoyée)
 df_raw.to_csv(raw_path, index=False)
-print(f"\n  ✓  Sauvegardé : data/processed/financial_raw.csv")
+print(f"\n  ✓  Saved : data/processed/financial_raw.csv")
 print(f"     ({len(df_raw):,} obs × {len(df_raw.columns)} colonnes)")
 print("\n  ✓  ETAPE 2 terminée ! → Lancer script_03_zscore.py")

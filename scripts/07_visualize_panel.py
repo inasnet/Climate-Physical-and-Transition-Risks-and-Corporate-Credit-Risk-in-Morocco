@@ -1,4 +1,4 @@
-"""
+﻿"""
 PHASE 2 - ETAPES 4 & 5 : Vérification qualité + Visualisations
 Adapté pour financial_zscore.csv
 """
@@ -78,7 +78,7 @@ ax.fill_between(
     z_annual["mean"] - z_annual["std"],
     z_annual["mean"] + z_annual["std"],
     alpha=0.15,
-    label="±1 écart-type"
+    label="±1 standard deviation"
 )
 
 ax.plot(
@@ -87,7 +87,7 @@ ax.plot(
     linewidth=2.5,
     marker="o",
     markersize=6,
-    label="Z-score moyen"
+    label="Average Z-score"
 )
 
 ax.plot(
@@ -97,27 +97,27 @@ ax.plot(
     linestyle="--",
     marker="s",
     markersize=5,
-    label="Z-score médian"
+    label="Median Z-score"
 )
 
 ax.axhline(
     2.99,
     linewidth=1.2,
     linestyle="-.",
-    label="Zone sûre : Z = 2.99"
+    label="Safe zone: Z = 2.99"
 )
 
 ax.axhline(
     1.81,
     linewidth=1.2,
     linestyle="-.",
-    label="Zone détresse : Z = 1.81"
+    label="Distress zone: Z = 1.81"
 )
 
-# Annotation années importantes disponibles dans ton panel
+# Annotation years importantes disponibles dans ton panel
 events = {
     2020: "COVID-19",
-    2022: "Stress\nmacroéconomique"
+    2022: "Macroeconomic\nstress"
 }
 
 for yr, lbl in events.items():
@@ -132,11 +132,11 @@ for yr, lbl in events.items():
             arrowprops=dict(arrowstyle="->", linewidth=0.8)
         )
 
-ax.set_xlabel("Année")
-ax.set_ylabel("Z-score Altman")
+ax.set_xlabel("Year")
+ax.set_ylabel("Altman Z-score")
 ax.set_title(
-    f"Evolution du Z-score moyen — Entreprises cotées marocaines ({periode})\n"
-    f"{n_firms} entreprises, {n_obs:,} observations"
+    f"Average Z-score trend — Moroccan listed firms ({periode})\n"
+    f"{n_firms} firms, {n_obs:,} observations"
 )
 
 ax.set_xticks(sorted(fin["year"].unique()))
@@ -174,13 +174,13 @@ axes[0].boxplot(
     flierprops=dict(marker="o", markersize=3, alpha=0.4)
 )
 
-axes[0].axhline(2.99, linewidth=1, linestyle="--", label="Zone sûre")
-axes[0].axhline(1.81, linewidth=1, linestyle="--", label="Zone détresse")
+axes[0].axhline(2.99, linewidth=1, linestyle="--", label="Safe zone")
+axes[0].axhline(1.81, linewidth=1, linestyle="--", label="Distress zone")
 
 axes[0].set_xticks(range(1, len(order) + 1))
 axes[0].set_xticklabels(labels, fontsize=8)
-axes[0].set_ylabel("Z-score Altman")
-axes[0].set_title("Distribution du Z-score par secteur")
+axes[0].set_ylabel("Altman Z-score")
+axes[0].set_title("Z-score distribution by sector")
 axes[0].set_ylim(-2, 20)
 axes[0].grid(True, axis="y", alpha=0.25)
 axes[0].legend(fontsize=8)
@@ -202,8 +202,8 @@ axes[1].set_yticklabels(
     fontsize=8
 )
 
-axes[1].set_xlabel("Taux de détresse (%)")
-axes[1].set_title("Taux d'entreprises en zone détresse\nZ < 1.81")
+axes[1].set_xlabel("Distress rate (%)")
+axes[1].set_title("Rate of firms in distress zone\nZ < 1.81")
 
 for bar, val in zip(bars, dist_sec.values):
     axes[1].text(
@@ -217,7 +217,7 @@ for bar, val in zip(bars, dist_sec.values):
 axes[1].grid(True, axis="x", alpha=0.25)
 
 plt.suptitle(
-    f"Analyse sectorielle du risque de détresse financière — Maroc ({periode})",
+    f"Sectoral Analysis of Financial Distress Risk — Morocco ({periode})",
     fontsize=13,
     fontweight="bold"
 )
@@ -231,10 +231,10 @@ plt.close()
 print(f"✓ {f2}")
 
 # ══════════════════════════════════════════════════════════════════
-# FIGURE 3 : Détresse annuelle
+# FIGURE 3 : Distress annuelle
 # ══════════════════════════════════════════════════════════════════
 
-print("Génération Figure 3 : Taux de détresse annuel...")
+print("Génération Figure 3 : Distress rate annuel...")
 
 fig, ax = plt.subplots(figsize=(12, 6))
 
@@ -246,7 +246,7 @@ ax.plot(
     linewidth=2.5,
     marker="o",
     markersize=6,
-    label="Taux de détresse"
+    label="Distress rate"
 )
 
 ax.fill_between(
@@ -259,10 +259,10 @@ ax.fill_between(
 for x, y in zip(distress_yr.index, distress_yr.values):
     ax.text(x, y + 0.5, f"{y:.1f}%", ha="center", fontsize=9)
 
-ax.set_xlabel("Année")
-ax.set_ylabel("% entreprises en détresse")
+ax.set_xlabel("Year")
+ax.set_ylabel("% firms in distress")
 ax.set_title(
-    f"Evolution annuelle du taux de détresse financière — Maroc ({periode})"
+    f"Annual Financial Distress Rate — Morocco ({periode})"
 )
 
 ax.set_xticks(sorted(fin["year"].unique()))
@@ -293,15 +293,15 @@ corr_vars = [c for c in corr_vars if c in fin.columns]
 
 label_map = {
     "zscore": "Z-score",
-    "X1": "X1 FR/Actif",
-    "X2": "X2 BNR/Actif",
-    "X3": "X3 EBIT/Actif",
-    "X4": "X4 MktCap/Dettes",
-    "X5": "X5 CA/Actif",
-    "leverage": "Levier",
-    "log_assets": "Log(Actif)",
+    "X1": "X1 WC/Assets",
+    "X2": "X2 RE/Assets",
+    "X3": "X3 EBIT/Assets",
+    "X4": "X4 MktCap/Debt",
+    "X5": "X5 Rev/Assets",
+    "leverage": "Leverage",
+    "log_assets": "Log(Assets)",
     "roa": "ROA",
-    "liquidity": "Liquidité"
+    "liquidity": "Liquidity"
 }
 
 corr_matrix = fin[corr_vars].corr()
@@ -323,14 +323,14 @@ sns.heatmap(
     vmax=1,
     square=True,
     linewidths=0.5,
-    cbar_kws={"shrink": 0.8, "label": "Corrélation"},
+    cbar_kws={"shrink": 0.8, "label": "Correlation"},
     ax=ax,
     annot_kws={"size": 9}
 )
 
 ax.set_title(
-    f"Matrice de corrélation — Variables financières du panel\n"
-    f"Maroc ({periode}), {n_obs:,} observations",
+    f"Correlation Matrix — Financial Panel Variables\n"
+    f"Morocco ({periode}), {n_obs:,} observations",
     fontsize=12,
     pad=14
 )
@@ -358,16 +358,16 @@ vars_out = [
 vars_out = [c for c in vars_out if c in fin.columns]
 
 labels_out = {
-    "zscore": "Z-score Altman",
-    "X1": "X1 = Fonds roulement / Actif",
-    "X2": "X2 = Bénéfices non distribués / Actif",
-    "X3": "X3 = EBIT / Actif",
-    "X4": "X4 = Capitalisation / Dettes",
-    "X5": "X5 = Chiffre d'affaires / Actif",
-    "leverage": "Levier financier",
-    "liquidity": "Ratio de liquidité",
+    "zscore": "Altman Z-score",
+    "X1": "X1 = Working Capital / Assets",
+    "X2": "X2 = Retained Earnings / Assets",
+    "X3": "X3 = EBIT / Assets",
+    "X4": "X4 = Market Cap / Debt",
+    "X5": "X5 = Revenue / Assets",
+    "leverage": "Financial Leverage",
+    "liquidity": "Liquidity Ratio",
     "roa": "ROA",
-    "log_assets": "Log(Total actif)"
+    "log_assets": "Log(Total Assets)"
 }
 
 tbl = fin[vars_out].describe().T
@@ -377,7 +377,7 @@ tbl = tbl[["count", "mean", "median", "std", "min", "25%", "75%", "max"]]
 tbl.index = [labels_out.get(c, c) for c in vars_out]
 
 tbl.columns = [
-    "N", "Moyenne", "Médiane", "Ecart-type",
+    "N", "Mean", "Median", "Std. Dev.",
     "Min", "P25", "P75", "Max"
 ]
 

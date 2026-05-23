@@ -1,8 +1,8 @@
-"""
+﻿"""
 PHASE 4 - ETAPE 4.3 : Traitement des valeurs manquantes + Winsorisation
 =========================================================================
 Règles :
-  1. SPEI manquant       → imputer par la moyenne nationale de l'année
+  1. SPEI manquant       → imputer par la moyenne nationale de l'year
   2. market_cap manquant → interpolation linéaire par entreprise (max 2 ans)
   3. zscore manquant     → supprimer (ne JAMAIS imputer la VD !)
   4. Outliers extrêmes   → winsorisation à 1% et 99%
@@ -29,7 +29,7 @@ df = pd.read_csv(os.path.join(OUT, 'panel_merged_raw.csv'))
 n_initial = len(df)
 print(f"\n  Observations initiales : {n_initial}")
 
-# ── 1. SPEI manquant → moyenne nationale de l'année ──────────────
+# ── 1. SPEI manquant → moyenne nationale de l'year ──────────────
 spei_missing_avant = df['spei12_mean'].isna().sum()
 national_spei = df.groupby('year')['spei12_mean'].transform('mean')
 df['spei12_mean'] = df['spei12_mean'].fillna(national_spei)
@@ -78,7 +78,7 @@ else:
 out_path = os.path.join(OUT, 'panel_merged_clean.csv')
 df_clean.to_csv(out_path, index=False)
 
-print(f"\n  OK Sauvegardé : data/processed/panel_merged_clean.csv")
+print(f"\n  OK Saved : data/processed/panel_merged_clean.csv")
 print(f"  Dimensions   : {df_clean.shape[0]} lignes × {df_clean.shape[1]} colonnes")
 print(f"\n  OK ETAPE 4.3 terminée")
 print(f"  Prochaine etape : python 14_final_panel.py")

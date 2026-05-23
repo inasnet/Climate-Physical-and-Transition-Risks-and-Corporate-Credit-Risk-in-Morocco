@@ -1,5 +1,5 @@
-"""
-PHASE 3 - ETAPE 3.3 : Calcul du coût carbone par entreprise-année
+﻿"""
+PHASE 3 - ETAPE 3.3 : Calcul du coût carbone par entreprise-year
 =================================================================
 Input  :
   - data/processed/financial_panel_morocco.csv  (panel financier)
@@ -13,7 +13,7 @@ Colonnes produites (utilisées par 10_visualize_carbon.py) :
   carbon_burden_{low/mid/high}
   zscore_carbon_{low/mid/high}     ← Z-score ajusté après taxe
   in_distress                      ← baseline (Z < 1.81)
-  distress_carbon_{low/mid/high}   ← détresse après taxe
+  distress_carbon_{low/mid/high}   ← distress après taxe
 
 Formule :
   carbon_cost   = tax_mad_per_kgCO2 × co2_intensity_kgCO2_per_MAD × revenue
@@ -29,7 +29,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT  = os.path.join(BASE, 'data', 'processed')
 
 print("=" * 60)
-print("  PHASE 3 — ETAPE 3.3 : Coût carbone par entreprise-année")
+print("  PHASE 3 — ETAPE 3.3 : Coût carbone par entreprise-year")
 print("=" * 60)
 
 # ── Chargement ───────────────────────────────────────────────────
@@ -135,14 +135,14 @@ for sc in ['low', 'mid', 'high']:
     zscore_col = f'zscore_carbon_{sc}'
     df[zscore_col] = df['zscore'] - (3.3 * df[burden_col])
 
-# ── Variable détresse (Z < 1.81) ─────────────────────────────────
+# ── Variable distress (Z < 1.81) ─────────────────────────────────
 df['in_distress'] = (df['zscore'] < 1.81).astype(int)
 
 for sc in ['low', 'mid', 'high']:
     df[f'distress_carbon_{sc}'] = (df[f'zscore_carbon_{sc}'] < 1.81).astype(int)
 
 # ── Statistiques descriptives ─────────────────────────────────────
-print(f"\n  Charge carbone — scénario médian (50 $/tCO2) :")
+print(f"\n  Carbon burden — scenario median (50 $/tCO2) :")
 print("  " + "-" * 55)
 stats = df.groupby('sector')['carbon_burden_mid'].describe()[['mean','std','min','max']]
 print(stats.round(4).to_string())
@@ -151,11 +151,11 @@ print(f"\n  Impact sur le Z-score :")
 print("  " + "-" * 45)
 z_bl = df['zscore'].mean()
 d_bl = df['in_distress'].mean() * 100
-print(f"  Baseline               : Z={z_bl:.3f}  |  détresse={d_bl:.1f}%")
+print(f"  Baseline               : Z={z_bl:.3f}  |  distress={d_bl:.1f}%")
 for sc, label in [('low','25$/tCO2'), ('mid','50$/tCO2'), ('high','75$/tCO2')]:
     z_sc = df[f'zscore_carbon_{sc}'].mean()
     d_sc = df[f'distress_carbon_{sc}'].mean() * 100
-    print(f"  Scénario {label:<10}  : Z={z_sc:.3f} (dZ={z_sc-z_bl:+.3f})  |  détresse={d_sc:.1f}% (d={d_sc-d_bl:+.1f}%)")
+    print(f"  Scenario {label:<10}  : Z={z_sc:.3f} (dZ={z_sc-z_bl:+.3f})  |  distress={d_sc:.1f}% (d={d_sc-d_bl:+.1f}%)")
 
 # ── Sauvegarde ───────────────────────────────────────────────────
 cols_to_keep = [
@@ -166,7 +166,7 @@ cols_to_keep = [
     'carbon_burden_low', 'carbon_burden_mid', 'carbon_burden_high',
     # Z-scores ajustés (pour visualisation stress-test)
     'zscore', 'zscore_carbon_low', 'zscore_carbon_mid', 'zscore_carbon_high',
-    # variables détresse
+    # variables distress
     'in_distress', 'distress_carbon_low', 'distress_carbon_mid', 'distress_carbon_high',
 ]
 
@@ -174,7 +174,7 @@ carbon_panel = df[[c for c in cols_to_keep if c in df.columns]]
 out_path = os.path.join(OUT, 'carbon_tax_panel.csv')
 carbon_panel.to_csv(out_path, index=False)
 
-print(f"\n  OK Sauvegardé : data/processed/carbon_tax_panel.csv")
+print(f"\n  OK Saved : data/processed/carbon_tax_panel.csv")
 print(f"  Dimensions   : {carbon_panel.shape[0]} lignes × {carbon_panel.shape[1]} colonnes")
 print(f"\n  Colonnes disponibles pour 10_visualize_carbon.py :")
 for c in carbon_panel.columns:

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Phase 5 – Étape 5.2
 Matrice de corrélation + test de significativité
 Panel : 41 entreprises marocaines cotées | 2019-2024
@@ -24,12 +24,12 @@ corr_vars = [
 labels = {
     'zscore'            : 'Z-score',
     'spei12_mean'       : 'SPEI-12',
-    'drought_months'    : 'Mois séch.',
-    'carbon_burden_mid' : 'Charge CO₂',
-    'leverage'          : 'Levier',
-    'log_assets'        : 'Taille',
+    'drought_months'    : 'Drought months',
+    'carbon_burden_mid' : 'CO2 burden',
+    'leverage'          : 'Leverage',
+    'log_assets'        : 'Size',
     'roa'               : 'ROA',
-    'liquidity'         : 'Liquidité',
+    'liquidity'         : 'Liquidity',
 }
 
 sub = df[corr_vars].rename(columns=labels).dropna()
@@ -80,15 +80,15 @@ sns.heatmap(
     annot=annot_labels, fmt='', annot_kws={'size': 9},
     cmap='RdBu_r', center=0, vmin=-1, vmax=1,
     square=True, linewidths=0.5, ax=ax,
-    cbar_kws={'label': 'Coefficient de corrélation', 'shrink': 0.8}
+    cbar_kws={'label': 'Correlation coefficient', 'shrink': 0.8}
 )
 
 ax.set_title(
-    'Matrice de corrélation — Panel entreprises marocaines (2019–2024)\n'
+    'Correlation matrix — Moroccan listed firms panel (2019–2024)\n'
     '* p<0.10   ** p<0.05   *** p<0.01',
     fontsize=13, pad=15
 )
 plt.tight_layout()
 plt.savefig('outputs/figures/fig_correlation_matrix.png', dpi=150, bbox_inches='tight')
-plt.show()
-print("✅ Sauvegardé : outputs/figures/fig_correlation_matrix.png")
+plt.close()
+print("✅ Saved : outputs/figures/fig_correlation_matrix.png")

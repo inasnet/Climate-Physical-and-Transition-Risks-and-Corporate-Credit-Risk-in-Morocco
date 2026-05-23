@@ -1,0 +1,11 @@
+Feature,Mean_abs_SHAP,Rank
+ROA,3.2264345,1
+Size (log assets),0.9756061,2
+Financial leverage,0.8860668,3
+Interaction SPEI×CO₂,0.45949143,4
+Liquidity,0.26734343,5
+CO₂ burden ($50/t),0.20801803,6
+SPEI-12 (drought),0.16773829,7
+Drought months,0.1359481,8
+CO₂ burden ($25/t),0.04291571,9
+CO₂ burden ($75/t),0.003224338,10
